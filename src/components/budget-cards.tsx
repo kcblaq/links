@@ -5,6 +5,7 @@ import { format, startOfMonth, endOfMonth, isWithinInterval } from "date-fns";
 import { Wallet, TrendingUp, TrendingDown } from "lucide-react";
 import type { Transaction } from "@/types/finance";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { formatFinanceAmount } from "@/lib/format-currency";
 import { cn } from "@/lib/utils";
 
 interface BudgetCardsProps {
@@ -39,8 +40,8 @@ export function BudgetCards({ transactions, selectedMonth }: BudgetCardsProps) {
           <TrendingUp className="h-4 w-4 text-[var(--success)]" />
         </CardHeader>
         <CardContent>
-          <p className="text-2xl font-semibold text-[var(--success)]">
-            ₦{income.toFixed(2)}
+          <p className="text-2xl font-semibold tabular-nums text-[var(--success)]">
+            ₦{formatFinanceAmount(income)}
           </p>
         </CardContent>
       </Card>
@@ -52,8 +53,8 @@ export function BudgetCards({ transactions, selectedMonth }: BudgetCardsProps) {
           <TrendingDown className="h-4 w-4 text-[var(--destructive)]" />
         </CardHeader>
         <CardContent>
-          <p className="text-2xl font-semibold text-[var(--destructive)]">
-            ₦{expenses.toFixed(2)}
+          <p className="text-2xl font-semibold tabular-nums text-[var(--destructive)]">
+            ₦{formatFinanceAmount(expenses)}
           </p>
         </CardContent>
       </Card>
@@ -67,11 +68,11 @@ export function BudgetCards({ transactions, selectedMonth }: BudgetCardsProps) {
         <CardContent>
           <p
             className={cn(
-              "text-2xl font-semibold",
+              "text-2xl font-semibold tabular-nums",
               balance >= 0 ? "text-[var(--success)]" : "text-[var(--destructive)]"
             )}
           >
-            ₦{balance.toFixed(2)}
+            ₦{formatFinanceAmount(balance)}
           </p>
         </CardContent>
       </Card>
